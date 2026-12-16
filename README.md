@@ -1,21 +1,40 @@
 # Sharad Kushwah · Portfolio v1
 
-The first version of my portfolio, which ran at [sharad.pro](https://sharad.pro).
+The first version of my portfolio. **Live at [sharad-kushwah-01.vercel.app](https://sharad-kushwah-01.vercel.app/)**. It originally ran at sharad.pro.
 
-**My current portfolio is [sharad.space](https://sharad.space)**, built in [portfolio-v3](https://github.com/thevueeguy/portfolio-v3).
+My current portfolio is v3, live at [sharad-kushwah-03.vercel.app](https://sharad-kushwah-03.vercel.app/).
+
+![The home page: orbiting rings around the profile photo, with a typewriter intro](docs/screenshots/hero.jpg)
 
 ## Versions
 
-| Version | Repository | Built with | Status |
+| Version | Live | Repository | Built with |
 |---|---|---|---|
-| **v1** (this one) | `sharad-kushwah-portfolio` | Next.js 14 (Pages Router), Sanity CMS, Framer Motion, a 3D Earth | Previous site, [sharad.pro](https://sharad.pro) |
-| v2 | `portfolio-v2` (private) | Next.js 16, React 19, Tailwind CSS 4, Motion, visx charts | A rewrite that was never launched |
-| v3 | [`portfolio-v3`](https://github.com/thevueeguy/portfolio-v3) | Next.js 16 static export, three.js, Web Audio; no CMS | **Current**, [sharad.space](https://sharad.space) |
+| **v1** (this one) | [sharad-kushwah-01.vercel.app](https://sharad-kushwah-01.vercel.app/) | `sharad-kushwah-portfolio` | Next.js 14 (Pages Router), Sanity CMS, Framer Motion, a 3D Earth |
+| v2 | [sharad-kushwah-02.vercel.app](https://sharad-kushwah-02.vercel.app/) | `portfolio-v2` (private) | Next.js 16, React 19, Tailwind CSS 4, Motion, visx charts |
+| v3 (current) | [sharad-kushwah-03.vercel.app](https://sharad-kushwah-03.vercel.app/) | [`portfolio-v3`](https://github.com/thevueeguy/portfolio-v3) | Next.js 16 static export, three.js, Web Audio; no CMS |
 
 ## What's on the site
 
-- **Home (`/`):** a hero with a typewriter intro, About, Work experience on a vertical timeline, Skills, Certificates and Testimonials. A floating button downloads the résumé.
+- **Home (`/`):** a dark page that scrolls one section at a time. It opens on orbiting rings around the profile photo with a typewriter intro, then About, Work experience on a vertical timeline, Skills, Certificates and Testimonials. A floating button downloads the résumé.
 - **Contact (`/contact`):** a 3D Earth (React Three Fiber, model in `public/earth/`) and a form that opens your email app with the message already written.
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/about.jpg" alt="About: a short bio beside a 3D cube" /></td>
+    <td><img src="docs/screenshots/experience.jpg" alt="Experience: roles on a vertical timeline" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/skills.jpg" alt="Skills: technology icons, with proficiency on hover" /></td>
+    <td><img src="docs/screenshots/certificates.jpg" alt="Certificates: click one to view it full size" /></td>
+  </tr>
+</table>
+
+<img align="right" width="220" src="docs/screenshots/mobile.jpg" alt="The home page on a phone" />
+
+![Contact: a 3D Earth beside the contact form](docs/screenshots/contact.jpg)
+
+<br clear="right" />
 
 ## How the content works
 
