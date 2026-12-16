@@ -29,16 +29,16 @@ export const sideProjects: SideProject[] = [
     demo: "https://joyzai-tree-visualizer.vercel.app/",
   },
   {
-    name: "Swipe Shop",
-    made: "One night, 9 pm to 3 am",
-    note: "Swipe right to buy. One React codebase, shipped to web, iOS and Android with Capacitor, between a Saturday-night first commit and a 3 am README fix.",
-    href: "https://github.com/thevueeguy/swipe-shop",
+    name: "Tekken Arena",
+    made: "Saturday night to Sunday lunch",
+    note: "A ranking ladder for three friends who play Tekken 8. Its Elo counts the character too, so a win with a weak pick pays more. Cricket was a second game by lunch, and some commits are just match results.",
+    href: "https://tekken-arena.vercel.app/",
   },
   {
-    name: "Ridersspot",
-    made: "Three and a half weeks",
-    note: "Bike rentals with real accounts: Spring Boot, MongoDB and JWT behind a React client. Riders book and cancel; admins run the fleet. The serious one, at sixteen commits.",
-    href: "https://github.com/thevueeguy/Ridersspot-spring",
+    name: "Poker Royale",
+    made: "A Sunday, then a Tuesday",
+    note: "Texas Hold’em against bots that weigh their odds by Monte Carlo, with a dealer who talks and takes voice commands. Two phones can pair by QR code and play with no server. Not one audio file, and 48 tests.",
+    href: "https://sharad-kushwah-poker.vercel.app/",
   },
 ];
 
