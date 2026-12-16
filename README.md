@@ -30,11 +30,10 @@ My current portfolio is v3, live at [sharad-kushwah-03.vercel.app](https://shara
   </tr>
 </table>
 
-<img align="right" width="220" src="docs/screenshots/mobile.jpg" alt="The home page on a phone" />
-
-![Contact: a 3D Earth beside the contact form](docs/screenshots/contact.jpg)
-
-<br clear="right" />
+<p>
+  <img src="docs/screenshots/contact.jpg" alt="Contact: a 3D Earth beside the contact form" width="71%" />
+  <img src="docs/screenshots/mobile.jpg" alt="The home page on a phone" width="26.1%" />
+</p>
 
 ## How the content works
 
