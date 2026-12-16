@@ -7,6 +7,7 @@ import Head from "next/head";
 const WorkExperience = dynamic(() => import("../components/WorkExperience"), { loading: () => <Loader /> });
 const Testimonials = dynamic(() => import("../components/Testimonials"), { loading: () => <Loader /> });
 const Skills = dynamic(() => import("../components/Skills"), { loading: () => <Loader /> });
+const Projects = dynamic(() => import("../components/Projects"), { loading: () => <Loader /> });
 const About = dynamic(() => import("../components/About"), { loading: () => <Loader /> });
 const Hero = dynamic(() => import("../components/Hero"), { loading: () => <Loader /> });
 
@@ -67,6 +68,10 @@ export default function Home({ certificates, pageInfo, experiences, testimonials
 
         <section id="experience">
           <WorkExperience experiences={experiences} />
+        </section>
+
+        <section id="projects">
+          <Projects />
         </section>
 
         <section id="skills">

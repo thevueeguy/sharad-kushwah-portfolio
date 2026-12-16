@@ -16,7 +16,7 @@ My current portfolio is v3, live at [sharad-kushwah-03.vercel.app](https://shara
 
 ## What's on the site
 
-- **Home (`/`):** a dark page that scrolls one section at a time. It opens on orbiting rings around the profile photo with a typewriter intro, then About, Work experience on a vertical timeline, Skills, Certificates and Testimonials. A floating button downloads the résumé.
+- **Home (`/`):** a dark page that scrolls one section at a time. It opens on orbiting rings around the profile photo with a typewriter intro, then About, Work experience on a vertical timeline, Projects, Skills, Certificates and Testimonials. A floating button downloads the résumé.
 - **Contact (`/contact`):** a 3D Earth (React Three Fiber, model in `public/earth/`) and a form that opens your email app with the message already written.
 
 <table>
@@ -27,6 +27,9 @@ My current portfolio is v3, live at [sharad-kushwah-03.vercel.app](https://shara
   <tr>
     <td><img src="docs/screenshots/skills.jpg" alt="Skills: technology icons, with proficiency on hover" /></td>
     <td><img src="docs/screenshots/certificates.jpg" alt="Certificates: click one to view it full size" /></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/projects.jpg" alt="Projects: side projects with how long each took, and the three versions of this portfolio, with a haiku on this one" /></td>
   </tr>
 </table>
 
@@ -41,6 +44,7 @@ All content lives in [Sanity](https://www.sanity.io). The studio is in [`sanity-
 
 - **At build time**, `getStaticProps` in `pages/index.tsx` and `pages/contact/index.tsx` calls the helpers in `utils/get*.ts`. These query Sanity directly. The GROQ queries live in one place, [`utils/queries.ts`](utils/queries.ts).
 - **The `/api/fetch*` routes** return the same data as JSON, using the same queries.
+- **Projects are the exception.** They live in [`data/projects.ts`](data/projects.ts), not in Sanity: side projects, each with how long it really took (from its commits), and the three versions of this portfolio. v2 and v3 link to their live sites; this site's own card shows a haiku where its link would be. The Sanity `project` documents are no longer shown.
 - **To publish a content change**, edit it in the studio, then redeploy the site. The pages are static, so the change appears after the next build.
 
 > Before December 2026 the build fetched this site's own `/api` routes over the network, so it failed whenever that address stopped answering with JSON. Querying Sanity directly removed that dependency.
