@@ -1,19 +1,78 @@
-2xl > xl > lg > md > sm > xs   (Screen sizes in decending order for reference)
+# Sharad Kushwah · Portfolio v1
 
-Author - Sharad Kushwah  
-Linkedin - https://www.linkedin.com/in/sharad-kushwah/
+The first version of my portfolio, which ran at [sharad.pro](https://sharad.pro).
 
-Libraries Used :
+**My current portfolio is [sharad.space](https://sharad.space)**, built in [portfolio-v3](https://github.com/thevueeguy/portfolio-v3).
 
-1)  Framer Motion                --> For Animations
-2)  tailwind CSS-Framework       --> For CSS
-3)  React-Simple-Typewriter      --> For Typing Effect
-4)  React-Social-Icons           --> For Social Icons (Component to redirect to socials ex:twitter, LinkedIn)
-5)  Hero-Icons                   --> For More Icons  (Component for icons to be added ex:PhoneIcon)
-6)  react-hook-form              --> For implementing Form Easily Using React-Hooks
-7)  tailwind-scrollbar           --> For ScrollBar Animations
-8)  Sanity                       --> For Backend (Content Management System)
-9)  NextJs API                   --> For retrieving data from sanity (check folder ./pages/api/)
-10) Swiper                       --> For implementation of Slides
+## Versions
 
-Hosted URL -> https://sharad.pro
+| Version | Repository | Built with | Status |
+|---|---|---|---|
+| **v1** (this one) | `sharad-kushwah-portfolio` | Next.js 14 (Pages Router), Sanity CMS, Framer Motion, a 3D Earth | Previous site, [sharad.pro](https://sharad.pro) |
+| v2 | `portfolio-v2` (private) | Next.js 16, React 19, Tailwind CSS 4, Motion, visx charts | A rewrite that was never launched |
+| v3 | [`portfolio-v3`](https://github.com/thevueeguy/portfolio-v3) | Next.js 16 static export, three.js, Web Audio; no CMS | **Current**, [sharad.space](https://sharad.space) |
+
+## What's on the site
+
+- **Home (`/`):** a hero with a typewriter intro, About, Work experience on a vertical timeline, Skills, Certificates and Testimonials. A floating button downloads the résumé.
+- **Contact (`/contact`):** a 3D Earth (React Three Fiber, model in `public/earth/`) and a form that opens your email app with the message already written.
+
+## How the content works
+
+All content lives in [Sanity](https://www.sanity.io). The studio is in [`sanity-portfolio/`](sanity-portfolio) (Sanity Studio v2). Its document types are `pageInfo`, `experience`, `project`, `skill`, `social`, `testimonial` and `certificate`.
+
+- **At build time**, `getStaticProps` in `pages/index.tsx` and `pages/contact/index.tsx` calls the helpers in `utils/get*.ts`. These query Sanity directly. The GROQ queries live in one place, [`utils/queries.ts`](utils/queries.ts).
+- **The `/api/fetch*` routes** return the same data as JSON, using the same queries.
+- **To publish a content change**, edit it in the studio, then redeploy the site. The pages are static, so the change appears after the next build.
+
+> Before December 2026 the build fetched this site's own `/api` routes over the network, so it failed whenever that address stopped answering with JSON. Querying Sanity directly removed that dependency.
+
+## Run it
+
+```bash
+yarn install
+yarn dev        # http://localhost:3000
+yarn build
+```
+
+Set these environment variables, in `.env.local` locally or in the Vercel project:
+
+| Variable | What it is |
+|---|---|
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Your Sanity project ID (required) |
+| `NEXT_PUBLIC_SANITY_DATASET` | The dataset to read; defaults to `production` |
+
+`NEXT_PUBLIC_BASE_URL` is no longer used.
+
+To run the studio:
+
+```bash
+cd sanity-portfolio
+yarn install
+yarn start
+```
+
+## Update the résumé
+
+Replace `public/Sharad_Resume.pdf` and keep the file name. The download button links to it.
+
+## Libraries
+
+| Library | Used for |
+|---|---|
+| Next.js 14 | Pages, static generation, API routes |
+| Sanity (`next-sanity`, `@sanity/image-url`) | Content and images |
+| Tailwind CSS, `tailwind-scrollbar` | Styling and scrollbars |
+| Framer Motion | Animations |
+| React Three Fiber, drei, three.js | The 3D Earth on the contact page |
+| `react-simple-typewriter` | The typing effect in the hero |
+| `react-vertical-timeline-component` | The work experience timeline |
+| Swiper | Slides |
+| `react-hook-form` | The contact form |
+| `react-social-icons`, Heroicons | Icons |
+| `react-tooltip`, `react-modal-image`, `react-simple-toasts` | Tooltips, image previews, toasts |
+| `@vercel/speed-insights` | Performance metrics on Vercel |
+
+## Contact
+
+[sharadrkushwah@gmail.com](mailto:sharadrkushwah@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sharad-kushwah/) · [GitHub](https://github.com/thevueeguy)
