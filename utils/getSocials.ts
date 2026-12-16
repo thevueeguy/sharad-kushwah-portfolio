@@ -1,8 +1,9 @@
+import { sanityClient } from "../sanity";
 import { Social } from "../typings";
+import { socialsQuery } from "./queries";
 
-export const getSocials = async() => {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/fetchSocials`);
-    const data = await res.json();
-    const socials: Social[] = data.socials;
-    return socials;
-}
+// Runs at build time (getStaticProps), so it asks Sanity directly rather
+// than calling this site's own /api route over the network.
+export const getSocials = async (): Promise<Social[]> => {
+  return sanityClient.fetch<Social[]>(socialsQuery);
+};

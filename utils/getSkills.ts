@@ -1,8 +1,9 @@
+import { sanityClient } from "../sanity";
 import { Skill } from "../typings";
+import { skillsQuery } from "./queries";
 
-export const getSkills = async() => {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/fetchSkills`);
-    const data = await res.json();
-    const skills: Skill[] = data.skills;
-    return skills;
-}
+// Runs at build time (getStaticProps), so it asks Sanity directly rather
+// than calling this site's own /api route over the network.
+export const getSkills = async (): Promise<Skill[]> => {
+  return sanityClient.fetch<Skill[]>(skillsQuery);
+};

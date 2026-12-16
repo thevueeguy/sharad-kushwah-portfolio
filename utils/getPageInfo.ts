@@ -1,8 +1,9 @@
+import { sanityClient } from "../sanity";
 import { PageInfo } from "../typings";
+import { pageInfoQuery } from "./queries";
 
-export const getPageInfo = async() => {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/fetchPageInfo`);
-    const data = await res.json();
-    const pageInfo: PageInfo = data.pageInfo;
-    return pageInfo;
-}
+// Runs at build time (getStaticProps), so it asks Sanity directly rather
+// than calling this site's own /api route over the network.
+export const getPageInfo = async (): Promise<PageInfo> => {
+  return sanityClient.fetch<PageInfo>(pageInfoQuery);
+};

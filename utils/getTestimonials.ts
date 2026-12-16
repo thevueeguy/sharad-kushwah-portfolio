@@ -1,8 +1,9 @@
+import { sanityClient } from "../sanity";
 import { Testimonial } from "../typings";
+import { testimonialsQuery } from "./queries";
 
-export const getTestimonials = async() => {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/fetchTestimonials`);
-    const data = await res.json();
-    const testimonials: Testimonial[] = data.testimonials;
-    return testimonials;
-}
+// Runs at build time (getStaticProps), so it asks Sanity directly rather
+// than calling this site's own /api route over the network.
+export const getTestimonials = async (): Promise<Testimonial[]> => {
+  return sanityClient.fetch<Testimonial[]>(testimonialsQuery);
+};
